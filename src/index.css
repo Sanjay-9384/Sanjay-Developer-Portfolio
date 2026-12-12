@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-main: #090909;
+    --bg-secondary: #111113;
+    --bg-card: rgba(255, 255, 255, 0.04);
+    --accent-primary: #B91C32;
+    --accent-highlight: #EF3340;
+    --text-main: #F5F5F5;
+    --text-secondary: #929292;
+    --border-subtle: rgba(255, 255, 255, 0.10);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    color: var(--text-main);
+  }
+}
+
+@layer utilities {
+  .cinema-card {
+    background-color: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 12px 36px -16px rgba(0, 0, 0, 0.72);
+  }
+
+  .cinema-card-hover {
+    transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .cinema-card-hover:hover {
+    background-color: rgba(255, 255, 255, 0.055);
+    border-color: rgba(185, 28, 50, 0.42);
+    box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.85), 0 0 28px -14px rgba(239, 51, 64, 0.2);
+  }
+
+  .section-surface-alt {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 17, 19, 0.55) 0%,
+      rgba(17, 17, 19, 0.85) 50%,
+      rgba(17, 17, 19, 0.45) 100%
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B91C32;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
